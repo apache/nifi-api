@@ -115,8 +115,6 @@ public interface ConnectorInitializationContext {
 
     /**
      * Adjusts the named Counter by the given amount, registering the Counter if it is not already present.
-     * Unlike a Processor, a Connector has no ProcessSession to commit or roll back, so the adjustment is recorded
-     * as soon as this method is called. The default implementation ignores the adjustment.
      *
      * @param name the name of the Counter
      * @param delta the amount by which to change the Counter, which may be negative
@@ -128,7 +126,6 @@ public interface ConnectorInitializationContext {
     /**
      * Records a measurement for the named Gauge, registering the Gauge if it is not already present.
      * A Gauge represents a value at a point in time, unlike a Counter, which tracks a running total.
-     * The measurement is recorded as soon as this method is called. The default implementation ignores the measurement.
      *
      * @param name the name of the Gauge
      * @param value the measurement to record
