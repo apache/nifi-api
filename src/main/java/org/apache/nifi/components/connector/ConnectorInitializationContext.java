@@ -21,6 +21,8 @@ import org.apache.nifi.components.connector.components.FlowContext;
 import org.apache.nifi.flow.VersionedExternalFlow;
 import org.apache.nifi.logging.ComponentLog;
 
+import java.util.Map;
+
 /**
  * <p>
  *     The ConnectorInitializationContext provides context about how the connector is being run.
@@ -110,5 +112,26 @@ public interface ConnectorInitializationContext {
      * @throws FlowUpdateException if the flow update fails
      */
     void updateFlow(FlowContext flowContext, VersionedExternalFlow versionedExternalFlow, BundleCompatibility bundleCompatability) throws FlowUpdateException;
+
+    /**
+     * Adjusts the named Counter by the given amount, registering the Counter if it is not already present.
+     *
+     * @param name the name of the Counter
+     * @param delta the amount by which to change the Counter, which may be negative
+     * @param attributes keys and values associated with the Counter; may be empty but not null
+     */
+    default void adjustCounter(String name, long delta, Map<String, String> attributes) {
+    }
+
+    /**
+     * Records a measurement for the named Gauge, registering the Gauge if it is not already present.
+     * A Gauge represents a value at a point in time, unlike a Counter, which tracks a running total.
+     *
+     * @param name the name of the Gauge
+     * @param value the measurement to record
+     * @param attributes keys and values associated with the Gauge; may be empty but not null
+     */
+    default void recordGauge(String name, double value, Map<String, String> attributes) {
+    }
 
 }
