@@ -20,6 +20,8 @@ import org.apache.nifi.components.state.StateManager;
 import org.apache.nifi.kerberos.KerberosContext;
 import org.apache.nifi.logging.ComponentLog;
 
+import java.util.Optional;
+
 public interface ControllerServiceInitializationContext extends KerberosContext {
 
     /**
@@ -50,4 +52,30 @@ public interface ControllerServiceInitializationContext extends KerberosContext 
      * type of this NiFi instance.
      */
     NodeTypeProvider getNodeTypeProvider();
+
+    /**
+     * Returns information about the Connector whose managed flow contains the Controller Service. The value is read
+     * each time the method is called, so a rename or move is visible on the next call. It is empty while the service
+     * is not attached to a Process Group, typically during {@code initialize} of a persisted service; an instance
+     * created for configuration verification of a service that is already in a Process Group may resolve it there.
+     *
+     * @return the owning Connector, or empty if the Controller Service is not part of a Connector's managed flow
+     */
+    default Optional<ConnectorInfo> getConnectorInfo() {
+        return Optional.empty();
+    }
+
+    /**
+     * Returns the Process Group that is a direct child of the root Process Group and contains the Controller Service,
+     * either directly or in a descendant group. The value is read each time the method is called, so a rename or move
+     * is visible on the next call. It is empty while the service is not attached to a Process Group, typically during
+     * {@code initialize} of a persisted service; an instance created for configuration verification of a service that
+     * is already in a Process Group may resolve it there.
+     *
+     * @return the top-level Process Group, or empty if the Controller Service is in the root Process Group or in a
+     * Connector's managed flow
+     */
+    default Optional<TopLevelProcessGroup> getTopLevelProcessGroup() {
+        return Optional.empty();
+    }
 }
