@@ -54,28 +54,31 @@ public interface ControllerServiceInitializationContext extends KerberosContext 
     NodeTypeProvider getNodeTypeProvider();
 
     /**
-     * Returns information about the Connector whose managed flow contains the Controller Service. The value is read
-     * each time the method is called, so a rename or move is visible on the next call. It is empty while the service
-     * is not attached to a Process Group, typically during {@code initialize} of a persisted service; an instance
-     * created for configuration verification of a service that is already in a Process Group may resolve it there.
+     * Get summary of the Connector whose managed flow contains the Controller Service. The value is resolved each
+     * time the method is called, so a rename or move is visible on the next call. The value is empty while the
+     * Controller Service is not attached to a Process Group, typically during {@code initialize} of a persisted
+     * Controller Service. An instance created for configuration verification of a Controller Service that is already
+     * in a Process Group may resolve the value during {@code initialize}.
      *
-     * @return the owning Connector, or empty if the Controller Service is not part of a Connector's managed flow
+     * @return Connector Info or empty when the Controller Service is not part of a Connector's managed flow
      */
     default Optional<ConnectorInfo> getConnectorInfo() {
         return Optional.empty();
     }
 
     /**
-     * Returns the Process Group that is a direct child of the root Process Group and contains the Controller Service,
-     * either directly or in a descendant group. The value is read each time the method is called, so a rename or move
-     * is visible on the next call. It is empty while the service is not attached to a Process Group, typically during
-     * {@code initialize} of a persisted service; an instance created for configuration verification of a service that
-     * is already in a Process Group may resolve it there.
+     * Get summary of the ancestor Process Group that is a direct child of the root Process Group and contains the
+     * Controller Service, either directly or through nested Process Groups. The value is resolved each time the
+     * method is called, so a rename or move is visible on the next call. The value is empty when the Controller
+     * Service is in the root Process Group itself, when it is in a Connector's managed flow, and while it is not yet
+     * attached to a Process Group, typically during {@code initialize} of a persisted Controller Service. An instance
+     * created for configuration verification of a Controller Service that is already in a Process Group may resolve
+     * the value during {@code initialize}.
      *
-     * @return the top-level Process Group, or empty if the Controller Service is in the root Process Group or in a
-     * Connector's managed flow
+     * @return Process Group Summary of the direct child of the root Process Group or empty when no such Process Group
+     * contains the Controller Service
      */
-    default Optional<TopLevelProcessGroup> getTopLevelProcessGroup() {
+    default Optional<ProcessGroupSummary> getProcessGroupSummary() {
         return Optional.empty();
     }
 }

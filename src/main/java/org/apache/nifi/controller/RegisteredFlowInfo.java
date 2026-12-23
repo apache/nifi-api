@@ -17,22 +17,28 @@
 package org.apache.nifi.controller;
 
 /**
- * Read-only information about a flow in a Flow Registry that a Process Group is versioned against.
+ * Summary of attributes describing a flow in a Flow Registry
  */
 public interface RegisteredFlowInfo {
 
     /**
-     * @return the identifier of the flow in the Flow Registry
+     * Get identifier of the flow in the Flow Registry
+     *
+     * @return Registered Flow Identifier
      */
     String getIdentifier();
 
     /**
-     * @return the name of the flow in the Flow Registry
+     * Get name of the flow in the Flow Registry
+     *
+     * @return Registered Flow Name
      */
     String getName();
 
     /**
-     * @return the version of the flow that the Process Group is synchronized with
+     * Get version of the flow in the Flow Registry
+     *
+     * @return Registered Flow Version
      */
     String getVersion();
 }

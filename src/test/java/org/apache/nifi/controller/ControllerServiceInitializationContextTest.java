@@ -29,6 +29,6 @@ class ControllerServiceInitializationContextTest {
         final ControllerServiceInitializationContext context = mock(ControllerServiceInitializationContext.class, Answers.CALLS_REAL_METHODS);
 
         assertTrue(context.getConnectorInfo().isEmpty());
-        assertTrue(context.getTopLevelProcessGroup().isEmpty());
+        assertTrue(context.getProcessGroupSummary().isEmpty());
     }
 }

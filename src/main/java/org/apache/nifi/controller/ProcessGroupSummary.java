@@ -19,25 +19,29 @@ package org.apache.nifi.controller;
 import java.util.Optional;
 
 /**
- * Read-only information about a Process Group that is a direct child of the root Process Group.
+ * Summary of attributes describing a Process Group
  */
-public interface TopLevelProcessGroup {
+public interface ProcessGroupSummary {
 
     /**
-     * @return the identifier of the Process Group
+     * Get current identifier of the Process Group
+     *
+     * @return Process Group Identifier
      */
     String getIdentifier();
 
     /**
-     * @return the name of the Process Group
+     * Get current name of the Process Group
+     *
+     * @return Process Group Name
      */
     String getName();
 
     /**
-     * Returns the registered flow that this Process Group itself is versioned against. Versioned descendant groups
-     * are not considered.
+     * Get the flow in the Flow Registry that this Process Group itself is versioned against. Versioned descendant
+     * Process Groups are not considered.
      *
-     * @return the registered flow, or empty if the Process Group is not under version control
+     * @return Registered Flow or empty when the Process Group is not under version control
      */
     Optional<RegisteredFlowInfo> getRegisteredFlow();
 }

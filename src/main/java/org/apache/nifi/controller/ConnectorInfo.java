@@ -17,22 +17,28 @@
 package org.apache.nifi.controller;
 
 /**
- * Read-only information about the Connector that owns a component.
+ * Summary of attributes describing a Connector
  */
 public interface ConnectorInfo {
 
     /**
-     * @return the identifier of the Connector
+     * Get current identifier of the Connector
+     *
+     * @return Connector Identifier
      */
     String getIdentifier();
 
     /**
-     * @return the name of the Connector, which may be empty
+     * Get current name of the Connector
+     *
+     * @return Connector Name, which may be empty
      */
     String getName();
 
     /**
-     * @return the fully qualified class name of the Connector
+     * Get fully qualified class name of the Connector
+     *
+     * @return Connector Class Name
      */
-    String getType();
+    String getClassName();
 }
